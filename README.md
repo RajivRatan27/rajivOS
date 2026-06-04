@@ -1,20 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# RAJIVOS
 
-# Run and deploy your AI Studio app
+Personal portfolio site styled like a old desktop OS. You get a boot screen, desktop icons, draggable windows, a taskbar, and a terminal that runs a few built-in commands.
 
-This contains everything you need to run your app locally.
+Built by [Rajiv Ratan Pydi](https://github.com/RajivRatan27) — projects, experience, research, skills, contact, and the rest open as separate “folders” inside window frames.
 
-View your app in AI Studio: https://ai.studio/apps/1471affa-ca37-419b-983a-e081b32975e9
+## Stack
 
-## Run Locally
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS 4
+- Motion for window animations
+- Lucide icons
 
-**Prerequisites:**  Node.js
+## Run it locally
 
+You need Node.js 18+ (20+ is fine).
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Vite is set to port 3000.
+
+## Other scripts
+
+```bash
+npm run build    # production build → dist/
+npm run preview  # serve the build
+npm run lint     # TypeScript check, no emit
+```
+
+## What’s on the desktop
+
+| Icon | Window |
+|------|--------|
+| Projects | Project write-ups and links |
+| Experience | Work history |
+| Research | Papers / preprints |
+| Skills | Skill breakdown |
+| Awards | Achievements |
+| Terminal | `help`, `ls`, `coffee`, etc. |
+| Contact | Email and socials |
+| Trash | Joke deleted files |
+
+Use **START** on the taskbar for the same shortcuts. Window tabs along the taskbar minimize or bring a window back.
+
+## Project layout
+
+```
+src/
+  App.tsx              # window state, boot flow
+  components/          # views + OS chrome (taskbar, icons, frames)
+  data.ts              # portfolio content
+  index.css            # retro theme overrides
+```
+
+Content edits usually mean updating `src/data.ts` and the matching view under `src/components/`.
+
+## Deploy
+
+Any static host works: run `npm run build` and upload `dist/`. No server required for the current build.
+
+## License
+
+Apache-2.0 (see file headers in `src/`).
