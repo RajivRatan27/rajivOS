@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-press-start: "Press Start 2P", system-ui, sans-serif;
+  --font-vt323: "VT323", monospace;
+
+  --color-primary-bg: #EAE4D9;
+  --color-secondary-panel: #DFDACD;
+  --color-window-surface: #F2ECE1;
+  --color-accent-green: #487A4F;
+  --color-accent-blue: #A25D24;
+  --color-accent-amber: #C57E24;
+  --color-primary-text: #413833;
+  --color-secondary-text: #6A605B;
+  --color-borders: #A0968C;
+  --color-success: #487A4F;
+  --color-warning: #C57E24;
+  --color-error: #B94A48;
+}
+
+/* Custom layout rules and terminal animations */
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #DFDACD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A0968C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6e6153;
+}
+
+/* Pixel art grid style with soft vintage paper guides */
+.pixel-grid {
+  background-size: 16px 16px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 115, 85, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 115, 85, 0.05) 1px, transparent 1px);
+}
+
+/* Elegant Dual Macintosh Bezel Relief Effect */
+.pixel-border {
+  border: 2px solid #796F63;
+  box-shadow: inset -2px -2px 0 #C6BFAE, inset 2px 2px 0 #F5EFEB;
+}
+
+.window-header {
+  background: linear-gradient(90deg, #DFDACD 0%, #D8D2C4 100%) !important;
+}
+
+.taskbar {
+  background: #DFDACD;
+  border-top: 2px solid #796F63;
+  box-shadow: inset 0 2px 0 #F2ECE1;
+}
+
+.desktop-icon:hover {
+  background: rgba(197, 126, 36, 0.1);
+  border-color: #C57E24;
+}
+
+/* Amber CRT Terminal Theme */
+.terminal-text {
+  font-family: var(--font-mono), monospace;
+  color: #ffa726;
+  text-shadow: 0 0 4px rgba(255, 167, 38, 0.4);
+}
+
+.rpg-bar {
+  background: #DFDACD;
+  height: 12px;
+  border: 1px solid #A0968C;
+  position: relative;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.rpg-fill {
+  background: #487A4F;
+  height: 100%;
+  box-shadow: 0 0 5px rgba(72, 122, 79, 0.3);
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.scanline {
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.08) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Recurse Styling Overrides inside Standard Document Windows to make them high-contrast paper print style */
+.retro-document-window {
+  color: #413833 !important;
+}
+
+.retro-document-window h1, 
+.retro-document-window h2, 
+.retro-document-window h3, 
+.retro-document-window h4 {
+  color: #413833 !important;
+}
+
+.retro-document-window p, 
+.retro-document-window li {
+  color: #4a3f35 !important;
+}
+
+/* Overriding background blocks inside documents to avoid black blocks */
+.retro-document-window .bg-slate-900,
+.retro-document-window .bg-[#111827],
+.retro-document-window .bg-slate-800,
+.retro-document-window .bg-[#111827]\/60,
+.retro-document-window .bg-[#111827]\/80,
+.retro-document-window .bg-[#1a2333]\/80,
+.retro-document-window .bg-slate-800\/40,
+.retro-document-window .bg-slate-800\/60,
+.retro-document-window .bg-slate-950,
+.retro-document-window .bg-[#1e293b],
+.retro-document-window .bg-zinc-900 {
+  background-color: #DFDACD !important;
+  border-color: #C6BFAE !important;
+}
+
+.retro-document-window .border-slate-800,
+.retro-document-window .border-slate-700,
+.retro-document-window .border-slate-700\/50,
+.retro-document-window .border-slate-700\/30,
+.retro-document-window .border-slate-600\/50,
+.retro-document-window .border-[#334155],
+.retro-document-window .border-[#334155]\/80,
+.retro-document-window .border-dashed {
+  border-color: #A0968C !important;
+}
+
+/* Anchor specific accents to retro warm orange/rust & evergreen values */
+.retro-document-window .text-[#38bdf8],
+.retro-document-window .text-cyan-400,
+.retro-document-window .text-cyan-500,
+.retro-document-window .text-blue-400,
+.retro-document-window .text-[#22c55e],
+.retro-document-window .text-emerald-400,
+.retro-document-window .text-[#10b981] {
+  color: #A25D24 !important; /* Rustic amber/terracotta */
+}
+
+/* Inactive descriptions */
+.retro-document-window .text-slate-400,
+.retro-document-window .text-slate-500,
+.retro-document-window .text-slate-300,
+.retro-document-window .text-[#cbd5e1]\/40,
+.retro-document-window .text-[#cbd5e1]\/50 {
+  color: #6e6153 !important;
+}
+
+/* Background fills like indicators, tags, timeline junctions */
+.retro-document-window .bg-[#38bdf8],
+.retro-document-window .bg-[#22c55e],
+.retro-document-window .bg-[#10b981],
+.retro-document-window .bg-emerald-600 {
+  background-color: #487A4F !important; /* Elegant Retro Moss Green */
+  color: #EAE4D9 !important;
+}
+
+/* Button override helpers inside document views to match warm parchment OS */
+.retro-document-window button#btn_start_journey {
+  background-color: #A25D24 !important;
+  color: #F2ECE1 !important;
+  border-color: #A25D24 !important;
+}
+
+.retro-document-window button#btn_launch_terminal {
+  background-color: #DFDACD !important;
+  color: #413833 !important;
+  border-color: #A0968C !important;
+}
+
+.retro-document-window button#btn_retrieve_resume {
+  background-color: #E3DACE !important;
+  color: #552711 !important;
+  border-color: #B94A48 !important;
+}
+
+/* Retro CRT monitor flicker (extremely subtle) */
+.crt-effect::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.015), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.015));
+  z-index: 99999;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
