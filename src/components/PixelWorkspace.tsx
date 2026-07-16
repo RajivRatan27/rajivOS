@@ -5,15 +5,32 @@
 
 import { useState } from 'react';
 import { Monitor, BookOpen, Coffee, Award, Flower2, Zap } from 'lucide-react';
+import { WindowID } from '../types';
 
-export default function PixelWorkspace() {
+interface PixelWorkspaceProps {
+  onOpenWindow: (id: WindowID) => void;
+  onCoffeeBoost: () => void;
+}
+
+type WorkspaceAction = WindowID | 'coffee';
+
+export default function PixelWorkspace({ onOpenWindow, onCoffeeBoost }: PixelWorkspaceProps) {
   const [hoveredElement, setHoveredElement] = useState<string | null>(null);
+
+  const runWorkspaceAction = (action: WorkspaceAction) => {
+    if (action === 'coffee') {
+      onCoffeeBoost();
+      return;
+    }
+    onOpenWindow(action);
+  };
 
   const interactiveItems = [
     {
       id: "monitor",
       label: "Retro CRT Monitor",
       status: "RAJIVOS v3.5 Kernels Live (3000ms delay)",
+      action: "terminal" as const,
       icon: Monitor,
       position: "left-[50%] -translate-x-[50%] md:left-[35%] bottom-[120px] md:bottom-[130px] w-28 md:w-36 h-24 md:h-30",
       contentClass: "bg-[#DFDACD] border-4 border-[#A0968C] rounded-lg shadow-lg flex flex-col items-center justify-center p-1 relative overflow-hidden",
@@ -42,6 +59,7 @@ export default function PixelWorkspace() {
       id: "coffee",
       label: "Rajiv's Coffee Mug",
       status: "Fuel Level: 92% | Hot Brew (Espresso)",
+      action: "coffee" as const,
       icon: Coffee,
       position: "left-[70%] bottom-[120px] md:left-[52%] md:bottom-[130px] w-8 h-8",
       contentClass: "flex items-center justify-center group cursor-pointer",
@@ -64,6 +82,7 @@ export default function PixelWorkspace() {
       id: "books",
       label: "Tech Reference Bookshelf",
       status: "Top: 'Clinical LLMs with QLoRA' | Bottom: 'OpenCV Computer Vision' | Read: 16/18 books",
+      action: "research" as const,
       icon: BookOpen,
       position: "right-[5%] md:right-[20%] bottom-[130px] md:bottom-[150px] w-24 md:w-36 h-28 md:h-36",
       contentClass: "border-4 border-b-8 border-[#5c442c] rounded bg-[#2e1d11] flex flex-col justify-end p-1 relative shadow-inner",
@@ -90,6 +109,7 @@ export default function PixelWorkspace() {
       id: "lamp",
       label: "Retro Halogen Desk Lamp",
       status: "Illuminating Code Modules | Standard Amber Glow",
+      action: "skills" as const,
       icon: Zap,
       position: "left-[18%] bottom-[120px] md:left-[22%] md:bottom-[130px] w-14 h-24",
       contentClass: "relative flex flex-col items-center justify-end",
@@ -111,6 +131,7 @@ export default function PixelWorkspace() {
       id: "plant",
       label: "Desktop Desk Bonsai",
       status: "Health: Outstanding (Watered v1.2 updates daily)",
+      action: "about" as const,
       icon: Flower2,
       position: "left-[8%] bottom-[120px] md:left-[10%] md:bottom-[130px] w-10 h-14",
       contentClass: "flex flex-col items-center justify-end",
@@ -135,6 +156,7 @@ export default function PixelWorkspace() {
       id: "patent_frame",
       label: "MediScan Patent Award File",
       status: "MediScan System Patent Applied | Official Verification",
+      action: "achievements" as const,
       icon: Award,
       position: "left-[15%] top-[10%] w-16 h-20 md:w-20 md:h-24",
       contentClass: "bg-[#1e293b] border-4 border-[#f59e0b]/80 rounded p-1 shadow-lg cursor-help flex flex-col justify-between hover:scale-105 transition-transform",
@@ -194,18 +216,23 @@ export default function PixelWorkspace() {
 
       {/* Render interactive environment components */}
       {interactiveItems.map((item) => {
-        const Icon = item.icon;
         return (
-          <div
+          <button
             key={item.id}
-            className={`absolute ${item.position} z-10`}
+            type="button"
+            aria-label={`${item.label}: ${item.status}`}
+            title={`${item.label} - ${item.status}`}
+            className={`absolute ${item.position} z-10 pointer-events-auto cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A25D24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EAE4D9]`}
             onMouseEnter={() => setHoveredElement(item.id)}
             onMouseLeave={() => setHoveredElement(null)}
+            onFocus={() => setHoveredElement(item.id)}
+            onBlur={() => setHoveredElement(null)}
+            onClick={() => runWorkspaceAction(item.action)}
           >
             <div className={`w-full h-full ${item.contentClass}`}>
               {item.details}
             </div>
-          </div>
+          </button>
         );
       })}
 
@@ -244,7 +271,7 @@ export default function PixelWorkspace() {
             })()
           ) : (
             <div className="text-[10px] font-mono text-[#6A605B] flex items-center justify-center gap-1.5 w-full">
-              <span>🖰 Hover on workspace items (monitor, plant, bookshelf) to inspect.</span>
+              <span>🖰 Click workspace items (monitor, plant, bookshelf) to inspect.</span>
             </div>
           )}
         </div>

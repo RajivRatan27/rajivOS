@@ -167,6 +167,11 @@ const INITIAL_WINDOWS = (isMobile: boolean): OSWindow[] => [
   }
 ];
 
+const getTopVisibleWindow = (windows: OSWindow[]) =>
+  windows
+    .filter(w => w.isOpen && !w.isMinimized)
+    .reduce((high: OSWindow | null, w) => !high || w.zIndex > high.zIndex ? w : high, null);
+
 export default function App() {
   const [isBootComplete, setIsBootComplete] = useState(false);
   const [windows, setWindows] = useState<OSWindow[]>(() =>
@@ -207,34 +212,45 @@ export default function App() {
   };
 
   const handleCloseWindow = (id: WindowID) => {
-    setWindows(prev => 
-      prev.map(w => w.id === id ? { ...w, isOpen: false } : w)
-    );
-    if (activeWindowId === id) {
-      // Defer focus to the next visible window
-      const openRemaining = windows.filter(w => w.isOpen && w.id !== id);
-      if (openRemaining.length > 0) {
-        const highest = openRemaining.reduce((high, w) => w.zIndex > high.zIndex ? w : high, openRemaining[0]);
-        setActiveWindowId(highest.id);
-      } else {
-        setActiveWindowId(null);
+    setWindows(prev => {
+      const next = prev.map(w => w.id === id ? { ...w, isOpen: false } : w);
+      if (activeWindowId === id) {
+        const nextActive = getTopVisibleWindow(next);
+        setActiveWindowId(nextActive?.id ?? null);
       }
-    }
+      return next;
+    });
   };
 
   const handleMinimizeWindow = (id: WindowID) => {
-    setWindows(prev => 
-      prev.map(w => w.id === id ? { ...w, isMinimized: true } : w)
-    );
-    if (activeWindowId === id) {
-      setActiveWindowId(null);
-    }
+    setWindows(prev => {
+      const next = prev.map(w => w.id === id ? { ...w, isMinimized: true } : w);
+      if (activeWindowId === id) {
+        const nextActive = getTopVisibleWindow(next);
+        setActiveWindowId(nextActive?.id ?? null);
+      }
+      return next;
+    });
   };
 
   const handleToggleMinimizeWindow = (id: WindowID) => {
-    setWindows(prev => 
-      prev.map(w => w.id === id ? { ...w, isMinimized: !w.isMinimized } : w)
-    );
+    setWindows(prev => {
+      const target = prev.find(w => w.id === id);
+      if (!target) return prev;
+
+      if (target.isMinimized) {
+        const maxZ = prev.reduce((max, w) => Math.max(max, w.zIndex), 0);
+        setActiveWindowId(id);
+        return prev.map(w =>
+          w.id === id ? { ...w, isMinimized: false, zIndex: maxZ + 1 } : w
+        );
+      }
+
+      const next = prev.map(w => w.id === id ? { ...w, isMinimized: true } : w);
+      const nextActive = getTopVisibleWindow(next);
+      setActiveWindowId(nextActive?.id ?? null);
+      return next;
+    });
   };
 
   const handleMaximizeWindow = (id: WindowID) => {
@@ -324,10 +340,13 @@ export default function App() {
             }`}
           >
             {/* Desktop Wallpaper Pixel workspace */}
-            <PixelWorkspace />
+            <PixelWorkspace
+              onOpenWindow={handleOpenWindow}
+              onCoffeeBoost={() => handleTerminalSpecialCommand('coffee')}
+            />
 
             {/* Main Interactive Desktop Icons — below open windows */}
-            <div className="absolute inset-y-0 left-0 top-14 bottom-14 flex flex-col z-[5] pointer-events-auto p-1 sm:p-2 shrink-0 overflow-y-auto overflow-x-hidden w-full sm:w-auto max-h-[calc(100%-6.5rem)]">
+            <div className="absolute left-0 top-14 bottom-[144px] flex flex-col z-[5] pointer-events-auto p-1 sm:p-2 shrink-0 overflow-hidden w-full sm:w-auto">
               <DesktopIcons 
                 onOpenWindow={handleOpenWindow} 
                 trashCount={trashItems.length} 
@@ -346,8 +365,13 @@ export default function App() {
                     isMinimized={win.isMinimized}
                     isMaximized={win.isMaximized}
                     zIndex={win.zIndex}
+                    initialX={win.x}
+                    initialY={win.y}
+                    initialWidth={win.width}
+                    initialHeight={win.height}
                     isActive={win.id === activeWindowId}
                     onFocus={() => handleFocusWindow(win.id)}
+                    onMinimize={() => handleMinimizeWindow(win.id)}
                     onClose={() => handleCloseWindow(win.id)}
                     onMaximize={() => handleMaximizeWindow(win.id)}
                   >

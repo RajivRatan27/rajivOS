@@ -138,7 +138,7 @@ export default function DesktopIcons({ onOpenWindow, trashCount }: DesktopIconPr
       variants={container}
       initial="hidden"
       animate="show"
-      className="grid grid-cols-4 sm:flex sm:flex-col gap-2 sm:gap-3 p-2 sm:p-3 max-w-full sm:max-w-[148px] font-mono relative"
+      className="grid grid-cols-4 sm:flex sm:flex-col gap-1.5 sm:gap-[clamp(0.25rem,0.9vh,0.5rem)] p-1.5 max-w-full sm:w-[108px] font-mono relative"
     >
       {icons.map((item) => {
         const Icon = item.icon;
@@ -155,20 +155,20 @@ export default function DesktopIcons({ onOpenWindow, trashCount }: DesktopIconPr
             onClick={() => openFolder(item.id)}
             onDoubleClick={() => openFolder(item.id)}
             aria-label={`Open ${item.label}`}
-            className={`flex flex-col items-center justify-center p-2 sm:p-2.5 rounded-lg border ${item.bg} ${item.border} transition-colors text-center w-full min-h-[72px] sm:min-h-0 sm:h-24 cursor-pointer select-none group shadow-lg shadow-black/20 touch-manipulation active:bg-[#DFDACD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A25D24] focus-visible:ring-offset-1`}
+            className={`flex flex-col items-center justify-center p-1.5 rounded-lg border ${item.bg} ${item.border} transition-colors text-center w-full min-h-[60px] sm:min-h-0 sm:h-[clamp(2.75rem,calc((100vh-15.75rem)/8),4.25rem)] cursor-pointer select-none group shadow-lg shadow-black/20 touch-manipulation active:bg-[#DFDACD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A25D24] focus-visible:ring-offset-1`}
           >
             <div className="relative pointer-events-none">
-              <Icon size={32} className={`${item.color} filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] transition-transform group-hover:scale-110 max-sm:!w-7 max-sm:!h-7`} />
-              <span className={`absolute -top-1.5 -right-2 text-[7px] font-bold px-1 py-0.25 rounded font-sans uppercase ${item.badgeColor}`}>
+              <Icon size={24} className={`${item.color} filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] transition-transform group-hover:scale-110 sm:w-[clamp(1.2rem,3vh,1.5rem)] sm:h-[clamp(1.2rem,3vh,1.5rem)] max-sm:!w-6 max-sm:!h-6`} />
+              <span className={`absolute -top-1 -right-2 text-[6px] font-bold px-1 py-0.25 rounded font-sans uppercase ${item.badgeColor}`}>
                 {item.badge}
               </span>
             </div>
             
-            <span className="text-[9px] sm:text-[10px] font-semibold text-[#413833] mt-1.5 sm:mt-2 group-hover:text-[#A25D24] max-w-full font-mono sm:font-press-start leading-tight text-center whitespace-normal break-words px-0.5 pointer-events-none">
+            <span className="text-[8px] sm:text-[8.5px] font-semibold text-[#413833] mt-1 sm:mt-1.5 group-hover:text-[#A25D24] max-w-full font-mono sm:font-press-start leading-tight text-center whitespace-normal break-words px-0.5 pointer-events-none">
               {displayName}
             </span>
             {extension && (
-              <span className="text-[7px] sm:text-[8px] font-mono text-[#6A605B] hidden sm:block pointer-events-none">
+              <span className="text-[6.5px] font-mono text-[#6A605B] hidden sm:block pointer-events-none">
                 {extension}
               </span>
             )}

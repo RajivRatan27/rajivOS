@@ -16,8 +16,13 @@ interface WindowFrameProps {
   isMinimized: boolean;
   isMaximized: boolean;
   zIndex: number;
+  initialX: number;
+  initialY: number;
+  initialWidth: number;
+  initialHeight: number;
   isActive: boolean;
   onFocus: () => void;
+  onMinimize: () => void;
   onClose: () => void;
   onMaximize: () => void;
   children: React.ReactNode;
@@ -31,15 +36,20 @@ export default function WindowFrame({
   isMinimized,
   isMaximized,
   zIndex,
+  initialX,
+  initialY,
+  initialWidth,
+  initialHeight,
   isActive,
   onFocus,
+  onMinimize,
   onClose,
   onMaximize,
   children
 }: WindowFrameProps) {
   const windowRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 120 + Math.random() * 60, y: 100 + Math.random() * 40 });
-  const [size, setSize] = useState({ width: 680, height: 485 });
+  const [position, setPosition] = useState({ x: initialX, y: initialY });
+  const [size, setSize] = useState({ width: initialWidth, height: initialHeight });
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -65,22 +75,12 @@ export default function WindowFrame({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Customize initial window sizes based on IDs
+  // Keep each window anchored to the OS model instead of randomizing placement.
   useEffect(() => {
     if (isMobile) return;
-    if (id === 'terminal') {
-      setSize({ width: 660, height: 430 });
-    } else if (id === 'welcome') {
-      setSize({ width: 620, height: 440 });
-      setPosition({ x: 80, y: 50 });
-    } else if (id === 'skills') {
-      setSize({ width: 560, height: 490 });
-    } else if (id === 'projects') {
-      setSize({ width: 730, height: 520 });
-    } else {
-      setSize({ width: 650, height: 480 });
-    }
-  }, [id, isMobile]);
+    setPosition({ x: initialX, y: initialY });
+    setSize({ width: initialWidth, height: initialHeight });
+  }, [id, initialX, initialY, initialWidth, initialHeight, isMobile]);
 
   // Custom Drag Handlers on Titlebar
   const handleDragDown = (e: React.MouseEvent) => {
@@ -187,12 +187,15 @@ export default function WindowFrame({
   return (
     <motion.div
       ref={windowRef}
+      role="dialog"
+      aria-label={title}
+      data-window-id={id}
       initial={isMobile ? { y: '100%' } : { scale: 0.95, opacity: 0 }}
       animate={isMobile ? { y: 0 } : { scale: 1, opacity: 1 }}
       exit={isMobile ? { y: '100%' } : { scale: 0.95, opacity: 0 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
       style={computedStyles}
-      onClick={onFocus}
+      onMouseDown={onFocus}
       className={`flex flex-col bg-[#F5EFEB] pixel-border ${
         isActive ? 'shadow-[0_8px_32px_rgba(92,77,60,0.25)] !border-[#796F63]' : 'shadow-xl'
       } rounded-md overflow-hidden select-none select-text`}
@@ -224,6 +227,18 @@ export default function WindowFrame({
 
         {/* Window Controllers (Maximize, Close) */}
         <div className="flex items-center gap-1.5 shrink-0" onMouseDown={e => e.stopPropagation()}>
+          {!isMobile && (
+            <button
+              type="button"
+              onClick={onMinimize}
+              title="Minimize window"
+              aria-label="Minimize window"
+              className="w-5 md:w-6 h-5 md:h-6 rounded bg-[#DFDACD] hover:bg-[#C6BFAE] hover:text-[#A25D24] flex items-center justify-center text-[#413833] transition-colors cursor-pointer border border-[#C6BFAE] active:translate-y-0.5"
+            >
+              <Minimize2 size={12} />
+            </button>
+          )}
+
           {!isMobile && (
             <button
               type="button"
