@@ -33,6 +33,7 @@ import {
   SKILL_CATEGORIES,
   ACHIEVEMENTS,
 } from './data';
+import { downloadResume } from './utils/downloadResume';
 
 const INITIAL_WINDOWS = (isMobile: boolean): OSWindow[] => [
   { 
@@ -287,8 +288,7 @@ export default function App() {
   };
 
   const handleDownloadResume = () => {
-    // Elegant download toast response inside user environment
-    alert("DOWNLOADING PORTFOLIO ARTIFACT:\nRajiv_Ratan_Pydi_Resume.pdf downloaded successfully!");
+    downloadResume();
   };
 
   const handleTerminalSpecialCommand = (cmd: string) => {

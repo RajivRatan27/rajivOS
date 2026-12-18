@@ -7,6 +7,7 @@ import { PERSONAL_BIO } from '../data';
 import { Play, Terminal, Download, Star, Code2, ArrowRight } from 'lucide-react';
 import { WindowID } from '../types';
 import { ambientPlayer } from '../utils/ambientPlayer';
+import Highlight from './Highlight';
 
 interface WelcomeViewProps {
   onAction: (id: WindowID) => void;
@@ -38,10 +39,10 @@ export default function WelcomeView({ onAction, onDownloadResume }: WelcomeViewP
             {PERSONAL_BIO.name}
           </h1>
           <p className="text-[#A25D24] font-mono text-xs md:text-sm uppercase tracking-wider mt-1.5 font-bold">
-            AI Engineer & Full-Stack Developer
+            {PERSONAL_BIO.role}
           </p>
           <p className="text-xs text-[#6A605B] leading-relaxed max-w-md italic mt-3 font-sans font-medium">
-            "{PERSONAL_BIO.tagline}"
+            "<Highlight text={PERSONAL_BIO.tagline} />"
           </p>
           
           <div className="flex flex-wrap gap-1.5 pt-3">

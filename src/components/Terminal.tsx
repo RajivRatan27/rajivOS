@@ -6,6 +6,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { TerminalLine } from '../types';
 import { PERSONAL_BIO, EXPERIENCES, PROJECTS, RESEARCH_PAPERS, SKILL_CATEGORIES } from '../data';
+import { downloadResume } from '../utils/downloadResume';
 
 interface TerminalProps {
   onExecuteSpecialCommand?: (command: string) => void;
@@ -112,6 +113,7 @@ export default function Terminal({ onExecuteSpecialCommand, onOpenWindow }: Term
               text: `  * ${r}`,
               type: 'info' as const
             })),
+            ...(exp.loot?.length ? [{ id: `ex_lt_${idx}`, text: `  Loot: ${exp.loot.join(' | ')}`, type: 'success' as const }] : []),
             { id: `ex_xp_${idx}`, text: `  Earned Reward: +${exp.xpEarned} XP`, type: 'warning' },
             { id: `ex_sp_${idx}`, text: ' ', type: 'info' }
           );
@@ -125,6 +127,7 @@ export default function Terminal({ onExecuteSpecialCommand, onOpenWindow }: Term
           outputs.push(
             { id: `p_t_${idx}`, text: `[${idx + 1}] ${p.title} (${p.status || 'Active'})`, type: 'warning' },
             { id: `p_d_${idx}`, text: `    Desc: ${p.description}`, type: 'info' },
+            ...(p.liveUrl ? [{ id: `p_l_${idx}`, text: `    Live: ${p.liveUrl}`, type: 'success' as const }] : []),
             { id: `p_tc_${idx}`, text: `    Tech: ${p.technologies.join(', ')}`, type: 'info' },
             { id: `p_sp_${idx}`, text: ' ', type: 'info' }
           );
@@ -136,16 +139,10 @@ export default function Terminal({ onExecuteSpecialCommand, onOpenWindow }: Term
         outputs.push({ id: 'sk_h', text: '== TECHNICAL CORE COMPILING ==', type: 'success' });
         SKILL_CATEGORIES.forEach((cat, idx) => {
           outputs.push({ id: `sk_c_${idx}`, text: `* ${cat.category.toUpperCase()}:`, type: 'warning' });
-          cat.skills.forEach((s, sIdx) => {
-            // Draw a retro text loading bar based on scores [===---]
-            const blocks = Math.round(s.score / 10);
-            const remaining = 10 - blocks;
-            const bar = `[${'■'.repeat(blocks)}${' '.repeat(remaining)}]`;
-            outputs.push({
-              id: `sk_s_${idx}_${sIdx}`,
-              text: `  ${s.name.padEnd(18)} : ${bar} ${s.score}/100`,
-              type: 'info'
-            });
+          outputs.push({
+            id: `sk_s_${idx}`,
+            text: `  ${cat.skills.join(' · ')}`,
+            type: 'info'
           });
         });
         if (onOpenWindow) onOpenWindow('skills');
@@ -179,16 +176,9 @@ export default function Terminal({ onExecuteSpecialCommand, onOpenWindow }: Term
       case 'resume':
         outputs.push(
           { id: 'res1', text: 'Resolving resume download pipelines...', type: 'info' },
-          { id: 'res2', text: 'Resume cached! Fetching Rajiv_Ratan_Resume.pdf...', type: 'success' },
-          { id: 'res3', text: 'Downloaded successfully! Opening Resume.pdf window.', type: 'info' }
+          { id: 'res2', text: 'Downloading Rajiv_Ratan_Pydi_Resume.pdf...', type: 'success' }
         );
-        // Trigger actual download in current tab safely without window.open
-        try {
-          const a = document.createElement('a');
-          a.href = '#'; // Fallback trigger
-          a.setAttribute('download', 'Rajiv_Ratan_Pydi_Resume.pdf');
-          // Add standard trigger details here if requested
-        } catch(e){}
+        downloadResume();
         break;
 
       case 'linkedin':

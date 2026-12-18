@@ -4,7 +4,8 @@
  */
 
 import { useState } from 'react';
-import { Monitor, BookOpen, Coffee, Award, Flower2, Zap } from 'lucide-react';
+import { Monitor, BookOpen, Coffee, Award, Flower2, Zap, Atom } from 'lucide-react';
+import PixelReactLogo from './PixelReactLogo';
 import { WindowID } from '../types';
 
 interface PixelWorkspaceProps {
@@ -177,6 +178,27 @@ export default function PixelWorkspace({ onOpenWindow, onCoffeeBoost }: PixelWor
             <span>R_R_PYDI</span>
           </div>
         </div>
+      )
+    },
+    {
+      id: "react_frame",
+      label: "Pixel React Photo Frame",
+      status: "React · TypeScript · Vite: open the skills inventory",
+      action: "skills" as const,
+      icon: Atom,
+      position: "right-[15%] top-[9%] w-20 h-24 md:w-24 md:h-28",
+      contentClass: "bg-[#6b3f1f] border-4 border-[#8a5a32] rounded-sm p-1.5 shadow-[3px_4px_0_rgba(65,56,51,0.35)] flex flex-col items-center gap-1 hover:scale-105 hover:-rotate-1 transition-transform",
+      details: (
+        <>
+          {/* Inner mat + pixel art */}
+          <div className="w-full flex-1 bg-[#EAE4D9] p-[3px] border border-[#3a1d0f]/60">
+            <PixelReactLogo />
+          </div>
+          {/* Little brass name plate */}
+          <div className="px-1 bg-[#d6a64a] border border-[#8a5a32] rounded-[1px] text-[4px] md:text-[5px] font-press-start text-[#3a1d0f] leading-[7px] tracking-tighter">
+            REACT.EXE
+          </div>
+        </>
       )
     }
   ];

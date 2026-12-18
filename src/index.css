@@ -115,32 +115,41 @@
 
 /* Recurse Styling Overrides inside Standard Document Windows to make them high-contrast paper print style */
 .retro-document-window {
-  color: #413833 !important;
+  color: #2b231e !important;
 }
 
 .retro-document-window h1, 
 .retro-document-window h2, 
 .retro-document-window h3, 
 .retro-document-window h4 {
-  color: #413833 !important;
+  color: #231c17 !important;
 }
 
 .retro-document-window p, 
 .retro-document-window li {
-  color: #4a3f35 !important;
+  color: #2f2722 !important;
+}
+
+/* Project cards / tags: kept in their own rule so one bad selector can't drop them */
+.retro-document-window .bg-slate-900\/60,
+.retro-document-window .bg-slate-900\/90,
+.retro-document-window .bg-slate-800\/80,
+.retro-document-window .bg-\[\#1e293b\] {
+  background-color: #DFDACD !important;
+  border-color: #C6BFAE !important;
 }
 
 /* Overriding background blocks inside documents to avoid black blocks */
 .retro-document-window .bg-slate-900,
-.retro-document-window .bg-[#111827],
+.retro-document-window .bg-\[\#111827\],
 .retro-document-window .bg-slate-800,
-.retro-document-window .bg-[#111827]\/60,
-.retro-document-window .bg-[#111827]\/80,
-.retro-document-window .bg-[#1a2333]\/80,
+.retro-document-window .bg-\[\#111827\]\/60,
+.retro-document-window .bg-\[\#111827\]\/80,
+.retro-document-window .bg-\[\#1a2333\]\/80,
 .retro-document-window .bg-slate-800\/40,
 .retro-document-window .bg-slate-800\/60,
 .retro-document-window .bg-slate-950,
-.retro-document-window .bg-[#1e293b],
+.retro-document-window .bg-\[\#1e293b\],
 .retro-document-window .bg-zinc-900 {
   background-color: #DFDACD !important;
   border-color: #C6BFAE !important;
@@ -151,36 +160,36 @@
 .retro-document-window .border-slate-700\/50,
 .retro-document-window .border-slate-700\/30,
 .retro-document-window .border-slate-600\/50,
-.retro-document-window .border-[#334155],
-.retro-document-window .border-[#334155]\/80,
+.retro-document-window .border-\[\#334155\],
+.retro-document-window .border-\[\#334155\]\/80,
 .retro-document-window .border-dashed {
   border-color: #A0968C !important;
 }
 
 /* Anchor specific accents to retro warm orange/rust & evergreen values */
-.retro-document-window .text-[#38bdf8],
+.retro-document-window .text-\[\#38bdf8\],
 .retro-document-window .text-cyan-400,
 .retro-document-window .text-cyan-500,
 .retro-document-window .text-blue-400,
-.retro-document-window .text-[#22c55e],
+.retro-document-window .text-\[\#22c55e\],
 .retro-document-window .text-emerald-400,
-.retro-document-window .text-[#10b981] {
-  color: #A25D24 !important; /* Rustic amber/terracotta */
+.retro-document-window .text-\[\#10b981\] {
+  color: #8f4c18 !important; /* Rustic amber/terracotta, deepened for contrast */
 }
 
 /* Inactive descriptions */
 .retro-document-window .text-slate-400,
 .retro-document-window .text-slate-500,
 .retro-document-window .text-slate-300,
-.retro-document-window .text-[#cbd5e1]\/40,
-.retro-document-window .text-[#cbd5e1]\/50 {
-  color: #6e6153 !important;
+.retro-document-window .text-\[\#cbd5e1\]\/40,
+.retro-document-window .text-\[\#cbd5e1\]\/50 {
+  color: #54483c !important;
 }
 
 /* Background fills like indicators, tags, timeline junctions */
-.retro-document-window .bg-[#38bdf8],
-.retro-document-window .bg-[#22c55e],
-.retro-document-window .bg-[#10b981],
+.retro-document-window .bg-\[\#38bdf8\],
+.retro-document-window .bg-\[\#22c55e\],
+.retro-document-window .bg-\[\#10b981\],
 .retro-document-window .bg-emerald-600 {
   background-color: #487A4F !important; /* Elegant Retro Moss Green */
   color: #EAE4D9 !important;
@@ -218,3 +227,37 @@
   opacity: 0.2;
 }
 
+
+/* Project cards sit on parchment, so their light text needs to go dark */
+.retro-document-window .parchment-card .text-white,
+.retro-document-window .parchment-card .text-slate-300,
+.retro-document-window .parchment-card .text-slate-200,
+.retro-document-window .parchment-card .text-slate-50 {
+  color: #2b231e !important;
+}
+
+/* Amber accents (loot chips, badge labels) deepened so they read on parchment */
+.retro-document-window .text-\[\#f59e0b\],
+.retro-document-window .text-amber-500,
+.retro-document-window .text-amber-400 {
+  color: #8a5208 !important;
+}
+
+/* Highlighted keywords inside body text */
+.kw {
+  font-weight: 600;
+  color: #1f1812;
+}
+.retro-document-window .kw {
+  color: #1f1812 !important;
+}
+.kw-metric {
+  font-weight: 700;
+  color: #7a3e10;
+  background: rgba(197, 126, 36, 0.16);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.retro-document-window .kw-metric {
+  color: #7a3e10 !important;
+}

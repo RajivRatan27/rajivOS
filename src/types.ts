@@ -8,18 +8,26 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
+  location?: string;
   responsibilities: string[];
+  /** Short headline wins shown as "loot" chips, e.g. "+70% coverage" */
+  loot?: string[];
+  stack?: string[];
   xpEarned: number;
 }
 
 export interface Project {
   id: string;
   title: string;
+  /** One-line category, e.g. "AI-Assisted Full-Stack App" */
+  kind: string;
   description: string;
   status?: string;
   technologies: string[];
+  highlights: string[];
   githubUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
 }
 
 export interface ResearchPaper {
@@ -30,11 +38,18 @@ export interface ResearchPaper {
   details: string;
   technologies: string[];
   researchFocus: string;
+  /** Peer-reviewed and published (vs. preprint / in progress) */
+  published?: boolean;
+  /** Short venue badge, e.g. "IEEE" */
+  venue?: string;
+  url?: string;
 }
 
 export interface SkillCategory {
   category: string;
-  skills: { name: string; score: number }[];
+  /** Short flavour line shown under the category name */
+  blurb: string;
+  skills: string[];
 }
 
 export interface AchievementBadge {

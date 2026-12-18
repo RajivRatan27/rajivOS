@@ -30,8 +30,8 @@ export default function ContactView() {
 
   const socialLinks = [
     { name: "Email", val: PERSONAL_BIO.email, icon: Mail, type: "primary", href: `mailto:${PERSONAL_BIO.email}` },
-    { name: "LinkedIn Link", val: "linkedin.com/in/rajiv-ratan-pydi", icon: Linkedin, type: "network", href: PERSONAL_BIO.linkedin },
-    { name: "GitHub Repository", val: "github.com/rajiv-ratan", icon: Github, type: "source", href: PERSONAL_BIO.github }
+    { name: "LinkedIn", val: "linkedin.com/in/rajivratanp", icon: Linkedin, type: "network", href: PERSONAL_BIO.linkedin },
+    { name: "GitHub", val: PERSONAL_BIO.github.replace("https://", ""), icon: Github, type: "source", href: PERSONAL_BIO.github }
   ];
 
   return (
@@ -80,14 +80,10 @@ export default function ContactView() {
               );
             })}
           </div>
-
-          <div className="p-3.5 bg-[#f59e0b]/5 border border-[#f59e0b]/20 text-[#f59e0b] rounded-xl text-xs font-sans leading-relaxed">
-            📢 <strong>Recruiter Alert:</strong> Rajiv is actively seeking internship or software roles for 2026. Custom socket routes are authenticated and active!
-          </div>
         </div>
 
         {/* Messaging system dashboard form */}
-        <div className="flex-1 border border-slate-800 bg-[#111827]/40 rounded-xl p-5 md:p-6 space-y-4">
+        <div className="parchment-card flex-1 border border-slate-800 bg-slate-900/60 rounded-xl p-5 md:p-6 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-mono text-slate-400">
             <FileCode size={13} className="text-[#22c55e]" />
             <span>MESSAGE STREAM PROTOCOLS</span>
@@ -116,7 +112,7 @@ export default function ContactView() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Recruiter Name / Tech Firm"
-                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-slate-200 rounded px-3.5 py-2 placeholder-slate-600 transition-colors text-xs md:text-sm select-text font-mono"
+                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-[#1f1812] caret-[#1f1812] rounded px-3.5 py-2 placeholder-[#7a6e62] transition-colors text-xs md:text-sm select-text font-mono"
                   required
                 />
               </div>
@@ -128,7 +124,7 @@ export default function ContactView() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="contact@enterprise.com"
-                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-slate-200 rounded px-3.5 py-2 placeholder-slate-600 transition-colors text-xs md:text-sm select-text font-mono"
+                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-[#1f1812] caret-[#1f1812] rounded px-3.5 py-2 placeholder-[#7a6e62] transition-colors text-xs md:text-sm select-text font-mono"
                   required
                 />
               </div>
@@ -140,7 +136,7 @@ export default function ContactView() {
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Write message stream description..."
                   rows={4}
-                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-slate-200 rounded px-3.5 py-2 placeholder-slate-600 transition-colors text-xs md:text-sm select-text font-mono resize-none"
+                  className="w-full bg-[#111827] border border-slate-700 focus:border-[#38bdf8] outline-none text-[#1f1812] caret-[#1f1812] rounded px-3.5 py-2 placeholder-[#7a6e62] transition-colors text-xs md:text-sm select-text font-mono resize-none"
                   required
                 ></textarea>
               </div>

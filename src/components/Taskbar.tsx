@@ -110,7 +110,7 @@ export default function Taskbar({
                     Rajiv Ratan
                   </h4>
                   <p className="text-[9px] text-[#6A605B] mt-1 italic font-sans">
-                    AI Engineer & Full-Stack
+                    Software Engineer · AI
                   </p>
                 </div>
               </div>
@@ -174,7 +174,7 @@ export default function Taskbar({
                   className="flex items-center gap-3 p-1.5 rounded hover:bg-[#DFDACD] text-[#6A605B] hover:text-black transition-colors"
                 >
                   <Mail size={14} className="text-[#C57E24]" />
-                  <span>Email: rrratan123@gmail</span>
+                  <span>Email Rajiv</span>
                 </a>
               </div>
 
@@ -251,7 +251,7 @@ export default function Taskbar({
             type="button"
             onClick={() => ambientPlayer.toggleMute()}
             className="p-1 -m-1 rounded hover:bg-[#F2ECE1]/20 text-[#A25D24] active:scale-90 transition-all cursor-pointer flex items-center justify-center relative group"
-            title={isMusicPlaying ? "Mute Ambient Synth" : "Unmute Ambient Synth"}
+            title={isMusicPlaying ? "Mute music" : "Play music (Mozart, Symphony No. 40)"}
           >
             {isMusicPlaying ? (
               <Volume2 size={13} className="text-[#A25D24] animate-pulse" />

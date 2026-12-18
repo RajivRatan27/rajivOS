@@ -5,13 +5,14 @@
 
 import { PERSONAL_BIO } from '../data';
 import { User, ShieldAlert, Award, Compass, Zap } from 'lucide-react';
+import Highlight from './Highlight';
 
 export default function AboutView() {
   const highlights = [
-    { icon: Compass, title: "Mission", desc: "Translate cutting-edge AI research into production-grade systems." },
-    { icon: Zap, title: "Efficiency", desc: "Fine-tune and quantize lightweight models for standard consumer hardware." },
-    { icon: Award, title: "Credentials", desc: "Patent Filed for MediScan AI. AIC ALEAP Innovation Winner." },
-    { icon: ShieldAlert, title: "Velocity", desc: "Fast-moving Agile startup engineer eager to solve challenging bottlenecks." }
+    { icon: Compass, title: "Now", desc: "Software Engineer at Cliperact, Bengaluru: media analytics, data pipelines and full-stack features." },
+    { icon: Zap, title: "How I build", desc: "Start from the data model and the API contract, keep components small and reusable, review carefully, and ship in steps I can measure and roll back." },
+    { icon: Award, title: "Credentials", desc: "AWS Cloud Practitioner, Google Cloud Engineer Track, Cisco CCNAv7. Patent filed for MediScan." },
+    { icon: ShieldAlert, title: "Shipped", desc: "Production video summarizer, a client analytics dashboard, and live sites you can open from Projects." }
   ];
 
   return (
@@ -25,7 +26,7 @@ export default function AboutView() {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-press-start text-xs text-[#22c55e] bg-[#22c55e]/10 border border-[#22c55e]/20 px-2 py-0.5 rounded">
-              STUDENT_MODULE_ACTIVE
+              ENGINEER_MODULE_ACTIVE
             </span>
             <span className="font-mono text-xs text-[#cbd5e1]/40">UID: 985-RRP-2026</span>
           </div>
@@ -39,8 +40,8 @@ export default function AboutView() {
       </div>
 
       {/* Main Narrative */}
-      <div className="border border-slate-700/50 bg-[#111827]/60 rounded-lg p-4 font-normal text-xs md:text-sm leading-relaxed text-slate-300 whitespace-pre-wrap space-y-3">
-        {PERSONAL_BIO.aboutMe}
+      <div className="parchment-card border border-slate-700/50 bg-slate-900/60 rounded-lg p-4 font-normal text-xs md:text-sm leading-relaxed text-slate-300 whitespace-pre-wrap space-y-3">
+        <Highlight text={PERSONAL_BIO.aboutMe} />
       </div>
 
       {/* Core Specialties Highlight Matrix */}
@@ -66,7 +67,7 @@ export default function AboutView() {
                     {item.title}
                   </h4>
                   <p className="text-[11px] md:text-xs text-slate-400 mt-1 leading-relaxed">
-                    {item.desc}
+                    <Highlight text={item.desc} />
                   </p>
                 </div>
               </div>

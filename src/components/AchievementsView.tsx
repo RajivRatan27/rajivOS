@@ -4,6 +4,7 @@
  */
 
 import { ACHIEVEMENTS } from '../data';
+import Highlight from './Highlight';
 import { 
   FileSpreadsheet, 
   Trophy, 
@@ -11,7 +12,10 @@ import {
   Cpu, 
   Award, 
   Cloud, 
-  Users 
+  Users,
+  Rocket,
+  GitMerge,
+  Network
 } from 'lucide-react';
 
 export default function AchievementsView() {
@@ -22,7 +26,10 @@ export default function AchievementsView() {
     Cpu: Cpu,
     Award: Award,
     Cloud: Cloud,
-    Users: Users
+    Users: Users,
+    Rocket: Rocket,
+    GitMerge: GitMerge,
+    Network: Network
   };
 
   return (
@@ -32,12 +39,12 @@ export default function AchievementsView() {
         <div className="space-y-1">
           <h3 className="text-[#f59e0b] text-xs font-press-start font-black text-[9px] sm:text-[10px] tracking-tight">COLLECTIBLE REPUTATION BADGES</h3>
           <p className="text-xs text-slate-400 font-sans leading-relaxed">
-            Unlocking unique milestones in academic research, system design, leadership and agile startups.
+            Career milestones, shipped products, certifications and research.
           </p>
         </div>
         <div className="text-right hidden sm:block shrink-0 pl-4">
           <span className="text-[9px] font-mono text-slate-500 block">SYSTEM LOAD:</span>
-          <span className="text-xs font-mono font-bold text-[#10b981]">100% UNLOCKED</span>
+          <span className="text-xs font-mono font-bold text-[#10b981]">{ACHIEVEMENTS.length}/{ACHIEVEMENTS.length} UNLOCKED</span>
         </div>
       </div>
 
@@ -76,7 +83,7 @@ export default function AchievementsView() {
                       {badge.title}
                     </h4>
                     <p className="text-xs leading-relaxed text-slate-400 font-sans">
-                      {badge.description}
+                      <Highlight text={badge.description} />
                     </p>
                   </div>
                 </div>
@@ -86,7 +93,7 @@ export default function AchievementsView() {
               <div className="mt-4 pt-2 border-t border-dashed border-slate-800/80 flex items-center justify-between text-[10px] font-mono">
                 <span className="text-[#10b981] font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full inline-block animate-ping"></span>
-                  <span>VERIFIED SECURE</span>
+                  <span>UNLOCKED</span>
                 </span>
                 <span className="text-slate-500">ID: RRP-0{idx}</span>
               </div>

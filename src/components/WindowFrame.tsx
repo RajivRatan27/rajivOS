@@ -96,9 +96,18 @@ export default function WindowFrame({
 
   const handleDragMove = (e: MouseEvent) => {
     if (!isDragging) return;
+    // Keep the title bar reachable: never above the top edge, and always
+    // leave at least 120px of the window on screen horizontally / above the taskbar.
+    const KEEP_VISIBLE = 120;
+    const TITLEBAR = 48;
+    const TASKBAR = 64;
+    // Positions are relative to the desktop area, which may not start at the top of the page.
+    const areaTop = (windowRef.current?.offsetParent as HTMLElement | null)?.getBoundingClientRect().top ?? 0;
+    const x = e.clientX - dragStartRef.current.x;
+    const y = e.clientY - dragStartRef.current.y;
     setPosition({
-      x: e.clientX - dragStartRef.current.x,
-      y: e.clientY - dragStartRef.current.y
+      x: Math.min(Math.max(x, KEEP_VISIBLE - size.width), window.innerWidth - KEEP_VISIBLE),
+      y: Math.min(Math.max(y, 0), window.innerHeight - areaTop - TASKBAR - TITLEBAR)
     });
   };
 
